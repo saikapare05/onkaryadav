@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { Check, Copy, Folder, FolderOpen, Home, Loader2, Sparkles } from "lucide-react";
@@ -80,7 +80,7 @@ export function FolderPicker({
     return m;
   }, [folders]);
 
-  const render = (parent: string | null, depth: number): React.ReactNode =>
+  const render = (parent: string | null, depth: number): ReactNode =>
     (children.get(parent) ?? [])
       .filter((f) => f.id !== excludeId)
       .map((f) => (
