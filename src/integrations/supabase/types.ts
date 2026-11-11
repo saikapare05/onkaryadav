@@ -14,13 +14,198 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      activities: {
+        Row: {
+          action: string
+          created_at: string
+          description: string
+          file_id: string | null
+          folder_id: string | null
+          id: string
+          user_id: string
+        }
+        Insert: {
+          action: string
+          created_at?: string
+          description?: string
+          file_id?: string | null
+          folder_id?: string | null
+          id?: string
+          user_id?: string
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          description?: string
+          file_id?: string | null
+          folder_id?: string | null
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      files: {
+        Row: {
+          ai_summary: string | null
+          ai_tags: string[] | null
+          category: string
+          content_hash: string | null
+          created_at: string
+          deleted_at: string | null
+          extension: string
+          folder_id: string | null
+          id: string
+          is_deleted: boolean
+          is_favorite: boolean
+          last_opened_at: string | null
+          mime_type: string | null
+          original_name: string
+          size: number
+          storage_path: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          ai_summary?: string | null
+          ai_tags?: string[] | null
+          category?: string
+          content_hash?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          extension?: string
+          folder_id?: string | null
+          id?: string
+          is_deleted?: boolean
+          is_favorite?: boolean
+          last_opened_at?: string | null
+          mime_type?: string | null
+          original_name: string
+          size: number
+          storage_path: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          ai_summary?: string | null
+          ai_tags?: string[] | null
+          category?: string
+          content_hash?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          extension?: string
+          folder_id?: string | null
+          id?: string
+          is_deleted?: boolean
+          is_favorite?: boolean
+          last_opened_at?: string | null
+          mime_type?: string | null
+          original_name?: string
+          size?: number
+          storage_path?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "files_folder_id_fkey"
+            columns: ["folder_id"]
+            isOneToOne: false
+            referencedRelation: "folders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      folders: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          parent_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          parent_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          parent_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "folders_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "folders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          ai_enabled: boolean
+          avatar_path: string | null
+          created_at: string
+          id: string
+          storage_limit: number
+          updated_at: string
+          username: string
+        }
+        Insert: {
+          ai_enabled?: boolean
+          avatar_path?: string | null
+          created_at?: string
+          id: string
+          storage_limit?: number
+          updated_at?: string
+          username?: string
+        }
+        Update: {
+          ai_enabled?: boolean
+          avatar_path?: string | null
+          created_at?: string
+          id?: string
+          storage_limit?: number
+          updated_at?: string
+          username?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      allowed_extension: { Args: { _ext: string }; Returns: boolean }
+      delete_folder: {
+        Args: { _folder_id: string; _mode: string }
+        Returns: undefined
+      }
+      file_category: { Args: { _ext: string }; Returns: string }
+      get_folders_with_counts: {
+        Args: never
+        Returns: {
+          created_at: string
+          file_count: number
+          id: string
+          name: string
+          parent_id: string
+          subfolder_count: number
+          total_size: number
+          updated_at: string
+        }[]
+      }
+      get_vault_stats: { Args: never; Returns: Json }
+      owns_folder: { Args: { _folder_id: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
