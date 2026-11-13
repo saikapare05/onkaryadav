@@ -353,8 +353,8 @@ function Duplicates() {
       {isLoading ? <Skeleton className="h-40 rounded-2xl" /> : !data?.length ? (
         <EmptyState icon={Copy} title="No duplicates found" description="Every file in your vault is unique." />
       ) : data.map((g) => (
-        <div key={g[0].content_hash} className="overflow-hidden rounded-2xl border bg-card shadow-card">
-          <p className="border-b bg-muted/50 px-4 py-2 text-xs font-medium text-muted-foreground">{g.length} identical copies · {formatBytes(g[0].size)} each</p>
+        <div key={g[0]?.content_hash} className="overflow-hidden rounded-2xl border bg-card shadow-card">
+          <p className="border-b bg-muted/50 px-4 py-2 text-xs font-medium text-muted-foreground">{g.length} identical copies · {formatBytes(g[0]?.size ?? 0)} each</p>
           <div className="divide-y">{g.map((f) => <FileRow key={f.id} file={f} />)}</div>
         </div>
       ))}
