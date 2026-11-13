@@ -10,7 +10,6 @@ export async function askJson<T>(opts: { name: string; schema: Record<string, un
       instructions: opts.instructions,
       input: [{ role: "user", content: opts.parts }],
       text: { format: { type: "json_schema", name: opts.name, schema: opts.schema, strict: true } },
-      store: false,
     });
     let text = "";
     for (const item of res.output ?? []) {

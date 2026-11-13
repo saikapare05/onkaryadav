@@ -26,8 +26,8 @@ export async function uploadObject(
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
   if (!token) throw new Error("Your session expired. Please sign in again.");
-  const base = (import.meta.env.VITE_SUPABASE_URL as string).replace(/\/+$/, "");
-  const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+  const base = (import.meta.env["VITE_SUPABASE_URL"] as string).replace(/\/+$/, "");
+  const key = import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"] as string;
   const url = `${base}/storage/v1/object/${BUCKET}/${path.split("/").map(encodeURIComponent).join("/")}`;
 
   await new Promise<void>((resolve, reject) => {

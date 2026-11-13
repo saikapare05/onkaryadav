@@ -36,7 +36,7 @@ export function FileMenu({ file, align = "end" }: { file: VaultFile; align?: "st
   );
 }
 
-export function FileCard({ file, thumb, folderName }: { file: VaultFile; thumb?: string; folderName?: string }) {
+export function FileCard({ file, thumb, folderName }: { file: VaultFile; thumb?: string | undefined; folderName?: string | undefined }) {
   const a = useVaultActions();
   return (
     <div
@@ -73,7 +73,7 @@ export function FileCard({ file, thumb, folderName }: { file: VaultFile; thumb?:
   );
 }
 
-export function FileRow({ file, folderName, dateLabel = "uploaded" }: { file: VaultFile; folderName?: string; dateLabel?: "uploaded" | "opened" }) {
+export function FileRow({ file, folderName, dateLabel = "uploaded" }: { file: VaultFile; folderName?: string | undefined; dateLabel?: "uploaded" | "opened" }) {
   const a = useVaultActions();
   const date = dateLabel === "opened" && file.last_opened_at ? file.last_opened_at : file.created_at;
   return (

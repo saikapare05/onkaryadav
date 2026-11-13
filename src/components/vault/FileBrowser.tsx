@@ -38,12 +38,12 @@ export function FileBrowser({
   empty,
 }: {
   scope: FileQuery["scope"];
-  folderId?: string;
-  search?: string;
-  filter?: FilterKey;
-  sort?: SortKey;
-  onFilterChange?: (f: FilterKey) => void;
-  onSortChange?: (s: SortKey) => void;
+  folderId?: string | undefined;
+  search?: string | undefined;
+  filter?: FilterKey | undefined;
+  sort?: SortKey | undefined;
+  onFilterChange?: ((f: FilterKey) => void) | undefined;
+  onSortChange?: ((s: SortKey) => void) | undefined;
   showControls?: boolean;
   showLocation?: boolean;
   empty: { icon: LucideIcon; title: string; description: string; showUpload?: boolean };
@@ -86,7 +86,7 @@ export function FileBrowser({
     const el = sentinel.current;
     if (!el) return;
     const io = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting && files.hasNextPage && !files.isFetchingNextPage) files.fetchNextPage();
+      if (entries[0]?.isIntersecting && files.hasNextPage && !files.isFetchingNextPage) files.fetchNextPage();
     }, { rootMargin: "400px" });
     io.observe(el);
     return () => io.disconnect();

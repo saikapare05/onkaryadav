@@ -63,9 +63,11 @@ function Landing() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="brand" size="xl">
-                <Link to={session ? "/dashboard" : "/auth"} search={session ? undefined : { mode: "signup" }}>
-                  {session ? "Go to dashboard" : "Create your vault"} <ArrowRight />
-                </Link>
+                {session ? (
+                  <Link to="/dashboard">Go to dashboard <ArrowRight /></Link>
+                ) : (
+                  <Link to="/auth" search={{ mode: "signup" }}>Create your vault <ArrowRight /></Link>
+                )}
               </Button>
               {!session && <Button asChild variant="outline" size="xl" className="bg-card"><Link to="/auth">I have an account</Link></Button>}
             </div>

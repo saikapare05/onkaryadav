@@ -5,7 +5,7 @@ const MAX_CHARS = 30000;
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 
 /** Extract readable text (or an image) from a file, in the browser, for an AI request the user asked for. */
-export async function extractForAi(file: VaultFile): Promise<{ text?: string; imageDataUrl?: string }> {
+export async function extractForAi(file: VaultFile): Promise<{ text?: string | undefined; imageDataUrl?: string | undefined }> {
   const url = await signedUrl(file.storage_path, { expiresIn: 300 });
   const kind = previewKind(file.extension);
 
@@ -43,7 +43,7 @@ export async function extractForAi(file: VaultFile): Promise<{ text?: string; im
   if (kind === "sheet") {
     const [XLSX, buf] = await Promise.all([import("xlsx"), fetch(url).then((r) => r.arrayBuffer())]);
     const wb = XLSX.read(buf, { type: "array" });
-    const text = wb.SheetNames.slice(0, 3).map((n) => `# ${n}\n${XLSX.utils.sheet_to_csv(wb.Sheets[n])}`).join("\n\n");
+    const text = wb.SheetNames.slice(0, 3).map((n) => `# ${n}\n${XLSX.utils.sheet_to_csv(wb.Sheets[n]!)}`).join("\n\n");
     return { text: text.slice(0, MAX_CHARS) };
   }
 

@@ -114,7 +114,7 @@ export const smartSearch = createServerFn({ method: "POST" })
         properties: { matches: { type: "array", items: { type: "integer" } }, explanation: { type: "string" } },
       },
     });
-    const ids = res.matches.filter((i) => i >= 0 && i < files.length).slice(0, 50).map((i) => files[i].id);
+    const ids = res.matches.filter((i) => i >= 0 && i < files.length).slice(0, 50).map((i) => files[i]!.id);
     return { ids: Array.from(new Set(ids)), explanation: res.explanation };
   });
 
@@ -159,6 +159,6 @@ export const suggestOrganization = createServerFn({ method: "POST" })
     return {
       suggestions: res.suggestions
         .filter((s) => files[s.file] && folders[s.folder])
-        .map((s) => ({ file_id: files[s.file].id, folder_id: folders[s.folder].id, reason: s.reason })),
+        .map((s) => ({ file_id: files[s.file]!.id, folder_id: folders[s.folder]!.id, reason: s.reason })),
     };
   });

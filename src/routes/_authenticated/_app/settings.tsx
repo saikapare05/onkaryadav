@@ -61,8 +61,8 @@ function SettingsPage() {
   async function uploadAvatar(file: File) {
     if (!user) return;
     const ext = getExtension(file.name);
-    if (!["png", "jpg", "jpeg", "webp", "gif"].includes(ext)) return toast.error("Choose a PNG, JPG, WEBP or GIF image");
-    if (file.size > 5 * 1024 * 1024) return toast.error("Profile photos must be under 5 MB");
+    if (!["png", "jpg", "jpeg", "webp", "gif"].includes(ext)) { toast.error("Choose a PNG, JPG, WEBP or GIF image"); return; }
+    if (file.size > 5 * 1024 * 1024) { toast.error("Profile photos must be under 5 MB"); return; }
     setBusy("avatar");
     try {
       const path = `${user.id}/profile/avatar-${Date.now()}.${ext}`;
@@ -84,11 +84,11 @@ function SettingsPage() {
   async function saveUsername(e: FormEvent) {
     e.preventDefault();
     const v = username.trim();
-    if (v.length < 2 || v.length > 40) return toast.error("Username must be 2–40 characters");
+    if (v.length < 2 || v.length > 40) { toast.error("Username must be 2–40 characters"); return; }
     setBusy("username");
     const { error } = await supabase.from("profiles").update({ username: v }).eq("id", user!.id);
     setBusy(null);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     qc.invalidateQueries({ queryKey: qk.profile });
     toast.success("Username saved");
   }
@@ -99,18 +99,18 @@ function SettingsPage() {
     setBusy("email");
     const { error } = await supabase.auth.updateUser({ email: email.trim() }, { emailRedirectTo: `${window.location.origin}/settings` });
     setBusy(null);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Check your inbox to confirm the new email address");
   }
 
   async function changePassword(e: FormEvent) {
     e.preventDefault();
-    if (pw.length < 8) return toast.error("New password must be at least 8 characters");
-    if (pw !== pw2) return toast.error("Passwords don't match");
+    if (pw.length < 8) { toast.error("New password must be at least 8 characters"); return; }
+    if (pw !== pw2) { toast.error("Passwords don't match"); return; }
     setBusy("password");
     const { error } = await supabase.auth.updateUser({ password: pw, current_password: current } as { password: string });
     setBusy(null);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setCurrent(""); setPw(""); setPw2("");
     toast.success("Password changed");
   }
@@ -120,13 +120,13 @@ function SettingsPage() {
     setBusy("reset");
     const { error } = await supabase.auth.resetPasswordForEmail(user.email, { redirectTo: `${window.location.origin}/reset-password` });
     setBusy(null);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(`Reset link sent to ${user.email}`);
   }
 
   async function toggleAi(v: boolean) {
     const { error } = await supabase.from("profiles").update({ ai_enabled: v }).eq("id", user!.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     qc.invalidateQueries({ queryKey: qk.profile });
     toast.success(v ? "AI features turned on" : "AI features turned off");
   }

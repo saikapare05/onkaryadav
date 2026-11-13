@@ -56,7 +56,7 @@ function AiConsent() {
     const { data: u } = await supabase.auth.getUser();
     const { error } = await supabase.from("profiles").update({ ai_enabled: true }).eq("id", u.user!.id);
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     qc.invalidateQueries({ queryKey: qk.profile });
     toast.success("AI features turned on");
   }
