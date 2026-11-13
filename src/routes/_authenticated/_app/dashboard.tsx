@@ -157,7 +157,7 @@ function QuickAction({ icon, label, onClick, to, primary }: { icon: ReactNode; l
   return <button onClick={onClick} className={cls}>{icon}{label}</button>;
 }
 
-function StatCard({ icon, label, value, hint, loading, tone = "text-brand" }: { icon: ReactNode; label: string; value?: string; hint?: string; loading: boolean; tone?: string }) {
+function StatCard({ icon, label, value, hint, loading, tone = "text-brand" }: { icon: ReactNode; label: string; value?: string | undefined; hint?: string | undefined; loading: boolean; tone?: string }) {
   return (
     <div className="animate-rise rounded-2xl border bg-card p-4 shadow-card sm:p-5">
       <div className="flex items-center justify-between">
@@ -182,7 +182,7 @@ function Panel({ title, action, children }: { title: string; action?: ReactNode;
   );
 }
 
-function FileMiniList({ files, loading, empty, dateOf }: { files?: VaultFile[]; loading: boolean; empty: ReactNode; dateOf: (f: VaultFile) => string }) {
+function FileMiniList({ files, loading, empty, dateOf }: { files?: VaultFile[] | undefined; loading: boolean; empty: ReactNode; dateOf: (f: VaultFile) => string }) {
   const a = useVaultActions();
   if (loading) return <div className="space-y-2">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-12" />)}</div>;
   if (!files?.length) return <>{empty}</>;

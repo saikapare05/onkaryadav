@@ -76,10 +76,10 @@ function fail(error: { message: string } | null): asserts error is null {
 
 export type FileQuery = {
   scope: "all" | "recent" | "starred" | "folder" | "unfiled";
-  folderId?: string;
-  search?: string;
-  filter?: FilterKey;
-  sort?: SortKey;
+  folderId?: string | undefined;
+  search?: string | undefined;
+  filter?: FilterKey | undefined;
+  sort?: SortKey | undefined;
 };
 
 function escapeLike(s: string) {

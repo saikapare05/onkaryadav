@@ -20,9 +20,9 @@ type Item = {
   folderId: string | null;
   status: Status;
   progress: number;
-  error?: string;
-  duplicateOf?: string;
-  force?: boolean;
+  error?: string | undefined;
+  duplicateOf?: string | undefined;
+  force?: boolean | undefined;
 };
 
 const CONCURRENCY = 3;

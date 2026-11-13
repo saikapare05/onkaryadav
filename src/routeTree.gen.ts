@@ -15,9 +15,11 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAppRouteRouteImport } from './routes/_authenticated/_app/route'
+import { Route as AuthenticatedAppAiRouteImport } from './routes/_authenticated/_app/ai'
 import { Route as AuthenticatedAppDashboardRouteImport } from './routes/_authenticated/_app/dashboard'
 import { Route as AuthenticatedAppFilesRouteImport } from './routes/_authenticated/_app/files'
 import { Route as AuthenticatedAppRecentRouteImport } from './routes/_authenticated/_app/recent'
+import { Route as AuthenticatedAppSettingsRouteImport } from './routes/_authenticated/_app/settings'
 import { Route as AuthenticatedAppStarredRouteImport } from './routes/_authenticated/_app/starred'
 import { Route as AuthenticatedAppTrashRouteImport } from './routes/_authenticated/_app/trash'
 import { Route as AuthenticatedAppFoldersIndexRouteImport } from './routes/_authenticated/_app/folders.index'
@@ -51,6 +53,11 @@ const AuthenticatedAppRouteRoute = AuthenticatedAppRouteRouteImport.update({
   id: '/_app',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAppAiRoute = AuthenticatedAppAiRouteImport.update({
+  id: '/ai',
+  path: '/ai',
+  getParentRoute: () => AuthenticatedAppRouteRoute,
+} as any)
 const AuthenticatedAppDashboardRoute =
   AuthenticatedAppDashboardRouteImport.update({
     id: '/dashboard',
@@ -67,6 +74,12 @@ const AuthenticatedAppRecentRoute = AuthenticatedAppRecentRouteImport.update({
   path: '/recent',
   getParentRoute: () => AuthenticatedAppRouteRoute,
 } as any)
+const AuthenticatedAppSettingsRoute =
+  AuthenticatedAppSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
 const AuthenticatedAppStarredRoute = AuthenticatedAppStarredRouteImport.update({
   id: '/starred',
   path: '/starred',
@@ -95,9 +108,11 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/ai': typeof AuthenticatedAppAiRoute
   '/dashboard': typeof AuthenticatedAppDashboardRoute
   '/files': typeof AuthenticatedAppFilesRoute
   '/recent': typeof AuthenticatedAppRecentRoute
+  '/settings': typeof AuthenticatedAppSettingsRoute
   '/starred': typeof AuthenticatedAppStarredRoute
   '/trash': typeof AuthenticatedAppTrashRoute
   '/folders/$folderId': typeof AuthenticatedAppFoldersFolderIdRoute
@@ -108,9 +123,11 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/ai': typeof AuthenticatedAppAiRoute
   '/dashboard': typeof AuthenticatedAppDashboardRoute
   '/files': typeof AuthenticatedAppFilesRoute
   '/recent': typeof AuthenticatedAppRecentRoute
+  '/settings': typeof AuthenticatedAppSettingsRoute
   '/starred': typeof AuthenticatedAppStarredRoute
   '/trash': typeof AuthenticatedAppTrashRoute
   '/folders/$folderId': typeof AuthenticatedAppFoldersFolderIdRoute
@@ -124,9 +141,11 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/_app': typeof AuthenticatedAppRouteRouteWithChildren
+  '/_authenticated/_app/ai': typeof AuthenticatedAppAiRoute
   '/_authenticated/_app/dashboard': typeof AuthenticatedAppDashboardRoute
   '/_authenticated/_app/files': typeof AuthenticatedAppFilesRoute
   '/_authenticated/_app/recent': typeof AuthenticatedAppRecentRoute
+  '/_authenticated/_app/settings': typeof AuthenticatedAppSettingsRoute
   '/_authenticated/_app/starred': typeof AuthenticatedAppStarredRoute
   '/_authenticated/_app/trash': typeof AuthenticatedAppTrashRoute
   '/_authenticated/_app/folders/$folderId': typeof AuthenticatedAppFoldersFolderIdRoute
@@ -139,9 +158,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/forgot-password'
     | '/reset-password'
+    | '/ai'
     | '/dashboard'
     | '/files'
     | '/recent'
+    | '/settings'
     | '/starred'
     | '/trash'
     | '/folders/$folderId'
@@ -152,9 +173,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/forgot-password'
     | '/reset-password'
+    | '/ai'
     | '/dashboard'
     | '/files'
     | '/recent'
+    | '/settings'
     | '/starred'
     | '/trash'
     | '/folders/$folderId'
@@ -167,9 +190,11 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/reset-password'
     | '/_authenticated/_app'
+    | '/_authenticated/_app/ai'
     | '/_authenticated/_app/dashboard'
     | '/_authenticated/_app/files'
     | '/_authenticated/_app/recent'
+    | '/_authenticated/_app/settings'
     | '/_authenticated/_app/starred'
     | '/_authenticated/_app/trash'
     | '/_authenticated/_app/folders/$folderId'
@@ -228,6 +253,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/_app/ai': {
+      id: '/_authenticated/_app/ai'
+      path: '/ai'
+      fullPath: '/ai'
+      preLoaderRoute: typeof AuthenticatedAppAiRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
     '/_authenticated/_app/dashboard': {
       id: '/_authenticated/_app/dashboard'
       path: '/dashboard'
@@ -247,6 +279,13 @@ declare module '@tanstack/react-router' {
       path: '/recent'
       fullPath: '/recent'
       preLoaderRoute: typeof AuthenticatedAppRecentRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/_app/settings': {
+      id: '/_authenticated/_app/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AuthenticatedAppSettingsRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
     '/_authenticated/_app/starred': {
@@ -281,9 +320,11 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedAppRouteRouteChildren {
+  AuthenticatedAppAiRoute: typeof AuthenticatedAppAiRoute
   AuthenticatedAppDashboardRoute: typeof AuthenticatedAppDashboardRoute
   AuthenticatedAppFilesRoute: typeof AuthenticatedAppFilesRoute
   AuthenticatedAppRecentRoute: typeof AuthenticatedAppRecentRoute
+  AuthenticatedAppSettingsRoute: typeof AuthenticatedAppSettingsRoute
   AuthenticatedAppStarredRoute: typeof AuthenticatedAppStarredRoute
   AuthenticatedAppTrashRoute: typeof AuthenticatedAppTrashRoute
   AuthenticatedAppFoldersFolderIdRoute: typeof AuthenticatedAppFoldersFolderIdRoute
@@ -291,9 +332,11 @@ interface AuthenticatedAppRouteRouteChildren {
 }
 
 const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
+  AuthenticatedAppAiRoute: AuthenticatedAppAiRoute,
   AuthenticatedAppDashboardRoute: AuthenticatedAppDashboardRoute,
   AuthenticatedAppFilesRoute: AuthenticatedAppFilesRoute,
   AuthenticatedAppRecentRoute: AuthenticatedAppRecentRoute,
+  AuthenticatedAppSettingsRoute: AuthenticatedAppSettingsRoute,
   AuthenticatedAppStarredRoute: AuthenticatedAppStarredRoute,
   AuthenticatedAppTrashRoute: AuthenticatedAppTrashRoute,
   AuthenticatedAppFoldersFolderIdRoute: AuthenticatedAppFoldersFolderIdRoute,

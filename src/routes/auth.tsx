@@ -65,8 +65,8 @@ function AuthPage() {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    if (isSignup && username.trim().length < 2) return toast.error("Username must be at least 2 characters");
-    if (password.length < 8) return toast.error("Password must be at least 8 characters");
+    if (isSignup && username.trim().length < 2) { toast.error("Username must be at least 2 characters"); return; }
+    if (password.length < 8) { toast.error("Password must be at least 8 characters"); return; }
     setBusy(true);
     try {
       if (isSignup) {

@@ -25,8 +25,8 @@ export function RenameDialog({ file, onClose, onSubmit }: { file: VaultFile | nu
     if (!file) return;
     const full = parts.ext ? `${value.trim()}.${parts.ext}` : value.trim();
     const err = validateName(value);
-    if (err) return toast.error(err);
-    if (full === file.original_name) return onClose();
+    if (err) { toast.error(err); return; }
+    if (full === file.original_name) { onClose(); return; }
     setBusy(true);
     try {
       await onSubmit(file, full);
@@ -124,7 +124,7 @@ export function MoveDialog({ file, onClose, onSubmit }: { file: VaultFile | null
 
   async function submit() {
     if (!file) return;
-    if (target === file.folder_id) return onClose();
+    if (target === file.folder_id) { onClose(); return; }
     setBusy(true);
     try {
       await onSubmit(file, target);
@@ -293,7 +293,7 @@ export function NameDialog({
           onSubmit={async (e) => {
             e.preventDefault();
             const err = validateName(value);
-            if (err) return toast.error(err);
+            if (err) { toast.error(err); return; }
             setBusy(true);
             try {
               await onSubmit(value.trim());

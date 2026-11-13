@@ -17,7 +17,7 @@ export default function SheetViewer({ url }: { url: string }) {
         const [XLSX, buf] = await Promise.all([import("xlsx"), fetch(url).then((r) => r.arrayBuffer())]);
         const wb = XLSX.read(buf, { type: "array" });
         const out = wb.SheetNames.slice(0, 20).map((name) => {
-          const rows = XLSX.utils.sheet_to_json<(string | number | boolean | null)[]>(wb.Sheets[name], { header: 1, defval: "" });
+          const rows = XLSX.utils.sheet_to_json<(string | number | boolean | null)[]>(wb.Sheets[name]!, { header: 1, defval: "" });
           return { name, rows: rows.slice(0, MAX_ROWS), truncated: rows.length > MAX_ROWS };
         });
         if (alive) setSheets(out);
@@ -32,7 +32,8 @@ export default function SheetViewer({ url }: { url: string }) {
 
   if (error) return <p className="p-10 text-center text-sm text-muted-foreground">This spreadsheet couldn't be displayed. You can still download it.</p>;
   if (!sheets) return <div className="grid h-64 place-items-center"><Loader2 className="size-6 animate-spin text-muted-foreground" /></div>;
-  const sheet = sheets[active];
+  const sheet = sheets[active] ?? sheets[0];
+  if (!sheet) return <p className="p-10 text-center text-sm text-muted-foreground">This spreadsheet is empty.</p>;
   const cols = Math.max(0, ...sheet.rows.map((r) => r.length));
 
   return (
