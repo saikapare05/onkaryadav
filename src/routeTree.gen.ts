@@ -19,6 +19,7 @@ import { Route as AuthenticatedAppAiRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedAppDashboardRouteImport } from './routes/_authenticated/_app/dashboard'
 import { Route as AuthenticatedAppFilesRouteImport } from './routes/_authenticated/_app/files'
 import { Route as AuthenticatedAppRecentRouteImport } from './routes/_authenticated/_app/recent'
+import { Route as AuthenticatedAppSettingsRouteImport } from './routes/_authenticated/_app/settings'
 import { Route as AuthenticatedAppStarredRouteImport } from './routes/_authenticated/_app/starred'
 import { Route as AuthenticatedAppTrashRouteImport } from './routes/_authenticated/_app/trash'
 import { Route as AuthenticatedAppFoldersIndexRouteImport } from './routes/_authenticated/_app/folders.index'
@@ -73,6 +74,12 @@ const AuthenticatedAppRecentRoute = AuthenticatedAppRecentRouteImport.update({
   path: '/recent',
   getParentRoute: () => AuthenticatedAppRouteRoute,
 } as any)
+const AuthenticatedAppSettingsRoute =
+  AuthenticatedAppSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
 const AuthenticatedAppStarredRoute = AuthenticatedAppStarredRouteImport.update({
   id: '/starred',
   path: '/starred',
@@ -105,6 +112,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedAppDashboardRoute
   '/files': typeof AuthenticatedAppFilesRoute
   '/recent': typeof AuthenticatedAppRecentRoute
+  '/settings': typeof AuthenticatedAppSettingsRoute
   '/starred': typeof AuthenticatedAppStarredRoute
   '/trash': typeof AuthenticatedAppTrashRoute
   '/folders/$folderId': typeof AuthenticatedAppFoldersFolderIdRoute
@@ -119,6 +127,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedAppDashboardRoute
   '/files': typeof AuthenticatedAppFilesRoute
   '/recent': typeof AuthenticatedAppRecentRoute
+  '/settings': typeof AuthenticatedAppSettingsRoute
   '/starred': typeof AuthenticatedAppStarredRoute
   '/trash': typeof AuthenticatedAppTrashRoute
   '/folders/$folderId': typeof AuthenticatedAppFoldersFolderIdRoute
@@ -136,6 +145,7 @@ export interface FileRoutesById {
   '/_authenticated/_app/dashboard': typeof AuthenticatedAppDashboardRoute
   '/_authenticated/_app/files': typeof AuthenticatedAppFilesRoute
   '/_authenticated/_app/recent': typeof AuthenticatedAppRecentRoute
+  '/_authenticated/_app/settings': typeof AuthenticatedAppSettingsRoute
   '/_authenticated/_app/starred': typeof AuthenticatedAppStarredRoute
   '/_authenticated/_app/trash': typeof AuthenticatedAppTrashRoute
   '/_authenticated/_app/folders/$folderId': typeof AuthenticatedAppFoldersFolderIdRoute
@@ -152,6 +162,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/files'
     | '/recent'
+    | '/settings'
     | '/starred'
     | '/trash'
     | '/folders/$folderId'
@@ -166,6 +177,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/files'
     | '/recent'
+    | '/settings'
     | '/starred'
     | '/trash'
     | '/folders/$folderId'
@@ -182,6 +194,7 @@ export interface FileRouteTypes {
     | '/_authenticated/_app/dashboard'
     | '/_authenticated/_app/files'
     | '/_authenticated/_app/recent'
+    | '/_authenticated/_app/settings'
     | '/_authenticated/_app/starred'
     | '/_authenticated/_app/trash'
     | '/_authenticated/_app/folders/$folderId'
@@ -268,6 +281,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppRecentRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
+    '/_authenticated/_app/settings': {
+      id: '/_authenticated/_app/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AuthenticatedAppSettingsRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
     '/_authenticated/_app/starred': {
       id: '/_authenticated/_app/starred'
       path: '/starred'
@@ -304,6 +324,7 @@ interface AuthenticatedAppRouteRouteChildren {
   AuthenticatedAppDashboardRoute: typeof AuthenticatedAppDashboardRoute
   AuthenticatedAppFilesRoute: typeof AuthenticatedAppFilesRoute
   AuthenticatedAppRecentRoute: typeof AuthenticatedAppRecentRoute
+  AuthenticatedAppSettingsRoute: typeof AuthenticatedAppSettingsRoute
   AuthenticatedAppStarredRoute: typeof AuthenticatedAppStarredRoute
   AuthenticatedAppTrashRoute: typeof AuthenticatedAppTrashRoute
   AuthenticatedAppFoldersFolderIdRoute: typeof AuthenticatedAppFoldersFolderIdRoute
@@ -315,6 +336,7 @@ const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
   AuthenticatedAppDashboardRoute: AuthenticatedAppDashboardRoute,
   AuthenticatedAppFilesRoute: AuthenticatedAppFilesRoute,
   AuthenticatedAppRecentRoute: AuthenticatedAppRecentRoute,
+  AuthenticatedAppSettingsRoute: AuthenticatedAppSettingsRoute,
   AuthenticatedAppStarredRoute: AuthenticatedAppStarredRoute,
   AuthenticatedAppTrashRoute: AuthenticatedAppTrashRoute,
   AuthenticatedAppFoldersFolderIdRoute: AuthenticatedAppFoldersFolderIdRoute,
