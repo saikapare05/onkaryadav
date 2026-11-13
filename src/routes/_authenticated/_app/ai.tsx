@@ -277,7 +277,7 @@ function Organize() {
       const ids = res.suggestions.map((s) => s.file_id);
       const { data } = ids.length ? await supabase.from("files").select("*").in("id", ids) : { data: [] as VaultFile[] };
       const byId = new Map((data ?? []).map((f) => [f.id, f]));
-      setItems(res.suggestions.filter((s) => byId.has(s.file_id)).map((s) => ({ file: byId.get(s.file_id)!, folderId: s.folder_id, reason: s.reason })));
+      setItems(res.suggestions.filter((s) => byId.has(s.file_id)).map((s) => ({ file: byId.get(s.file_id) as VaultFile, folderId: s.folder_id, reason: s.reason })));
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Couldn't get suggestions");
     } finally {
@@ -287,6 +287,7 @@ function Organize() {
   async function apply(i: number) {
     if (!items) return;
     const it = items[i];
+    if (!it) return;
     try {
       await moveFile(it.file.id, it.folderId);
       setItems(items.map((x, j) => (j === i ? { ...x, done: true } : x)));
@@ -323,7 +324,7 @@ function Organize() {
           ))}
           {items.some((x) => !x.done) && (
             <div className="flex justify-end bg-muted/40 px-4 py-3">
-              <Button size="sm" variant="brand" onClick={async () => { for (let i = 0; i < items.length; i++) if (!items[i].done) await apply(i); }}>Apply all</Button>
+              <Button size="sm" variant="brand" onClick={async () => { for (let i = 0; i < items.length; i++) if (!items[i]?.done) await apply(i); }}>Apply all</Button>
             </div>
           )}
         </div>
@@ -352,8 +353,8 @@ function Duplicates() {
       {isLoading ? <Skeleton className="h-40 rounded-2xl" /> : !data?.length ? (
         <EmptyState icon={Copy} title="No duplicates found" description="Every file in your vault is unique." />
       ) : data.map((g) => (
-        <div key={g[0].content_hash} className="overflow-hidden rounded-2xl border bg-card shadow-card">
-          <p className="border-b bg-muted/50 px-4 py-2 text-xs font-medium text-muted-foreground">{g.length} identical copies · {formatBytes(g[0].size)} each</p>
+        <div key={g[0]?.content_hash} className="overflow-hidden rounded-2xl border bg-card shadow-card">
+          <p className="border-b bg-muted/50 px-4 py-2 text-xs font-medium text-muted-foreground">{g.length} identical copies · {formatBytes(g[0]?.size ?? 0)} each</p>
           <div className="divide-y">{g.map((f) => <FileRow key={f.id} file={f} />)}</div>
         </div>
       ))}
