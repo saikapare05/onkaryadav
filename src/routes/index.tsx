@@ -53,7 +53,7 @@ function Landing() {
             <span className="inline-flex items-center gap-2 rounded-full border bg-card/70 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground backdrop-blur">
               <span className="size-1.5 rounded-full bg-brand" /> Personal Cloud Vault
             </span>
-            <h1 className="mt-6 text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-[3.5rem]">
               Your Personal Space.
               <br />
               <span className="text-gradient-brand">Your Files. Your Control.</span>
