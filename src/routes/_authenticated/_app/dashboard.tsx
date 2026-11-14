@@ -59,7 +59,7 @@ function Dashboard() {
               {s ? `You have ${s.total_files} file${s.total_files === 1 ? "" : "s"} safely stored.` : "Your Personal Space. Your Files. Your Control."}
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+          <div className="grid grid-cols-2 gap-2 lg:shrink-0">
             <QuickAction icon={<Upload />} label="Upload Files" onClick={() => openUpload(null)} primary />
             <QuickAction icon={<FolderPlus />} label="Create Folder" onClick={() => actions.newFolder(null)} />
             <QuickAction icon={<Files />} label="All Files" to="/files" />
