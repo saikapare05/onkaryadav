@@ -11,9 +11,9 @@ import { AuthLayout } from "@/components/vault/AuthLayout";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Choose a new password – Omkr_Jadhav_007" },
-      { name: "description", content: "Set a new password for your Omkr_Jadhav_007 vault." },
-      { property: "og:title", content: "Choose a new password – Omkr_Jadhav_007" },
+      { title: "Choose a new password – Onkar Yadav" },
+      { name: "description", content: "Set a new password for your Onkar Yadav vault." },
+      { property: "og:title", content: "Choose a new password – Onkar Yadav" },
       { property: "og:description", content: "Set a new password for your personal cloud vault." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -8,10 +8,10 @@ import { useSession } from "@/hooks/use-session";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Omkr_Jadhav_007 – Personal Cloud Vault" },
-      { name: "description", content: "Your Personal Space. Your Files. Your Control. Securely upload, organize, preview and download your personal documents from anywhere." },
-      { property: "og:title", content: "Omkr_Jadhav_007 – Personal Cloud Vault" },
-      { property: "og:description", content: "Your Personal Space. Your Files. Your Control." },
+      { title: "Onkar Yadav – Personal Cloud Vault" },
+      { name: "description", content: "A simple, secure personal cloud vault by Onkar Yadav, BCA Student. Upload, organize, preview and download your documents from anywhere." },
+      { property: "og:title", content: "Onkar Yadav – Personal Cloud Vault" },
+      { property: "og:description", content: "A simple, secure place for your files by Onkar Yadav, BCA Student." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -51,15 +51,15 @@ function Landing() {
         <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-10 lg:grid-cols-[1.1fr_1fr] lg:pt-16">
           <div className="animate-rise">
             <span className="inline-flex items-center gap-2 rounded-full border bg-card/70 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground backdrop-blur">
-              <span className="size-1.5 rounded-full bg-brand" /> Personal Cloud Vault
+              <span className="size-1.5 rounded-full bg-brand" /> BCA Student · Personal Cloud Vault
             </span>
             <h1 className="mt-6 text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-[3.5rem]">
-              Your Personal Space.
+              Your files, organized.
               <br />
-              <span className="text-gradient-brand">Your Files. Your Control.</span>
+              <span className="text-gradient-brand">Secure and always with you.</span>
             </h1>
             <p className="mt-6 max-w-lg text-lg text-muted-foreground">
-              Omkr_Jadhav_007 keeps every certificate, photo, resume and project file safe in one private place — reachable from any device.
+              Onkar Yadav’s personal cloud vault keeps certificates, photos, resumes and project files safe, organized and accessible from any device.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="brand" size="xl">
@@ -94,7 +94,7 @@ function Landing() {
       <footer className="border-t py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 text-xs text-muted-foreground sm:flex-row">
           <Logo compact />
-          <p className="font-mono">© {new Date().getFullYear()} Omkr_Jadhav_007 · Your Personal Space. Your Files. Your Control.</p>
+          <p className="font-mono">© {new Date().getFullYear()} Onkar Yadav · BCA Student</p>
         </div>
       </footer>
     </div>

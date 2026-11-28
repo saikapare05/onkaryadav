@@ -11,7 +11,14 @@ import { FileBrowser } from "@/components/vault/FileBrowser";
 import { useVaultActions } from "@/components/vault/VaultActions";
 
 export const Route = createFileRoute("/_authenticated/_app/folders/")({
-  head: () => ({ meta: [{ title: "My Folders – Omkr_Jadhav_007" }, { name: "description", content: "Organize your documents into folders." }] }),
+  head: () => ({ meta: [
+    { title: "My Folders – Onkar Yadav" },
+    { name: "description", content: "Organize your documents into folders." },
+    { property: "og:title", content: "My Folders – Onkar Yadav" },
+    { property: "og:description", content: "Organize your documents into folders." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: FoldersPage,
 });
 

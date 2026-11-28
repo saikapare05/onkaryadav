@@ -20,9 +20,9 @@ export const Route = createFileRoute("/auth")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: "Sign in – Omkr_Jadhav_007 Personal Cloud Vault" },
-      { name: "description", content: "Sign in or create your Omkr_Jadhav_007 account to access your private files." },
-      { property: "og:title", content: "Sign in – Omkr_Jadhav_007" },
+      { title: "Sign in – Onkar Yadav" },
+      { name: "description", content: "Sign in or create your Onkar Yadav account to access your private files." },
+      { property: "og:title", content: "Sign in – Onkar Yadav" },
       { property: "og:description", content: "Access your private personal cloud vault." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -113,7 +113,7 @@ function AuthPage() {
   return (
     <AuthLayout
       title={isSignup ? "Create your vault" : "Welcome back"}
-      subtitle={isSignup ? "Set up your private space in under a minute." : "Sign in to Omkr_Jadhav_007 to reach your files."}
+      subtitle={isSignup ? "Set up your private space in under a minute." : "Sign in to your Onkar Yadav vault to reach your files."}
     >
       <div className="grid gap-2.5">
         <Button type="button" variant="outline" className="h-11 w-full bg-card" onClick={() => social("google")}>

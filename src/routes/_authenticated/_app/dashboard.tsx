@@ -19,7 +19,14 @@ import { ActivityList } from "@/components/vault/ActivityList";
 import { StorageBar } from "@/components/vault/StorageBar";
 
 export const Route = createFileRoute("/_authenticated/_app/dashboard")({
-  head: () => ({ meta: [{ title: "Dashboard – Omkr_Jadhav_007" }, { name: "description", content: "Overview of your personal cloud vault." }] }),
+  head: () => ({ meta: [
+    { title: "Dashboard – Onkar Yadav" },
+    { name: "description", content: "Overview of your personal cloud vault." },
+    { property: "og:title", content: "Dashboard – Onkar Yadav" },
+    { property: "og:description", content: "Overview of your personal cloud vault." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: Dashboard,
 });
 
@@ -51,12 +58,12 @@ function Dashboard() {
         <div className="absolute inset-0 bg-grid opacity-10" />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] opacity-80">Omkr_Jadhav_007 · Personal Cloud Vault</p>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] opacity-80">Onkar Yadav · Personal Cloud Vault</p>
             <h1 className="mt-2 text-2xl font-semibold sm:text-3xl">
               {greeting()}, {profile?.username || "there"}
             </h1>
             <p className="mt-1.5 max-w-md text-sm opacity-85">
-              {s ? `You have ${s.total_files} file${s.total_files === 1 ? "" : "s"} safely stored.` : "Your Personal Space. Your Files. Your Control."}
+              {s ? `You have ${s.total_files} file${s.total_files === 1 ? "" : "s"} safely stored.` : "Your files are safe, organized and ready when you need them."}
             </p>
           </div>
           <div className="grid grid-cols-2 gap-2 lg:shrink-0">

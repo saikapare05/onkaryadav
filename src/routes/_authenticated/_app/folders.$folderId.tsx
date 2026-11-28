@@ -12,7 +12,14 @@ import { useUpload } from "@/components/vault/UploadProvider";
 import { useVaultActions } from "@/components/vault/VaultActions";
 
 export const Route = createFileRoute("/_authenticated/_app/folders/$folderId")({
-  head: () => ({ meta: [{ title: "Folder – Omkr_Jadhav_007" }, { name: "description", content: "Files inside this folder." }] }),
+  head: () => ({ meta: [
+    { title: "Folder – Onkar Yadav" },
+    { name: "description", content: "Files inside this folder." },
+    { property: "og:title", content: "Folder – Onkar Yadav" },
+    { property: "og:description", content: "Files inside this folder." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: FolderPage,
 });
 

@@ -1,4 +1,6 @@
-# Omkr_Jadhav_007 – Personal Cloud Vault
+# Onkar Yadav – Personal Cloud Vault
+
+- [x] Rebrand every screen and page title as Onkar Yadav; show BCA Student on the home page only
 
 - [x] Backend: sign-in, database tables, private file storage, activity tracking
 - [x] Design system (navy / white / purple accent, light + dark)

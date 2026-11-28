@@ -24,8 +24,8 @@ export function Logo({ className, compact, tone = "default" }: { className?: str
       <LogoMark />
       {!compact && (
         <span className="flex flex-col leading-none">
-          <span className={cn("font-display text-[15px] font-bold tracking-tight", tone === "sidebar" ? "text-sidebar-foreground" : "text-foreground")}>
-            Omkr_Jadhav<span className="text-brand">_007</span>
+          <span className={cn("font-display text-base font-semibold tracking-tight", tone === "sidebar" ? "text-sidebar-foreground" : "text-foreground")}>
+            Onkar <span className="text-brand">Yadav</span>
           </span>
           <span className={cn("mt-1 font-mono text-[10px] uppercase tracking-[0.18em]", tone === "sidebar" ? "text-sidebar-muted" : "text-muted-foreground")}>
             Personal Cloud Vault

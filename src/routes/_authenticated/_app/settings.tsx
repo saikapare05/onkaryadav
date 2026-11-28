@@ -17,10 +17,16 @@ import { useTheme } from "@/hooks/use-theme";
 import { useAuthUser, useAvatarUrl, useProfile } from "@/hooks/use-profile";
 import { PageHeader } from "@/components/vault/PageHeader";
 import { StorageBar } from "@/components/vault/StorageBar";
-import { Logo } from "@/components/vault/Logo";
 
 export const Route = createFileRoute("/_authenticated/_app/settings")({
-  head: () => ({ meta: [{ title: "Settings – Omkr_Jadhav_007" }, { name: "description", content: "Profile, security, appearance and storage settings." }] }),
+  head: () => ({ meta: [
+    { title: "Settings – Onkar Yadav" },
+    { name: "description", content: "Profile, security, appearance and storage settings." },
+    { property: "og:title", content: "Settings – Onkar Yadav" },
+    { property: "og:description", content: "Manage your personal cloud vault settings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: SettingsPage,
 });
 
@@ -143,7 +149,7 @@ function SettingsPage() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Settings" description={<span className="inline-flex items-center gap-2">Manage your <Logo compact className="scale-75" /> Omkr_Jadhav_007 account.</span>} />
+      <PageHeader title="Settings" description="Manage your Onkar Yadav account, security and preferences." />
 
       <Section title="Profile" description="How you appear in your vault." icon={<Camera />}>
         <div className="flex items-center gap-4">

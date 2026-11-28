@@ -15,9 +15,9 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
         <div className="relative z-10 mx-auto w-full max-w-md">
           <img src={heroImg} alt="" className="mx-auto w-80 animate-float rounded-[2rem] shadow-lift" />
           <h2 className="mt-10 text-3xl font-semibold text-sidebar-foreground">
-            Your Personal Space.
+            Your files, organized.
             <br />
-            <span className="text-sidebar-primary">Your Files. Your Control.</span>
+            <span className="text-sidebar-primary">Secure and always with you.</span>
           </h2>
           <ul className="mt-6 space-y-3 text-sm text-sidebar-muted">
             <li className="flex items-center gap-3"><Lock className="size-4 text-sidebar-primary" /> Private storage — only you can open your files</li>
@@ -25,7 +25,7 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
             <li className="flex items-center gap-3"><ShieldCheck className="size-4 text-sidebar-primary" /> Every action checked against your account</li>
           </ul>
         </div>
-        <p className="relative z-10 font-mono text-xs text-sidebar-muted">© {new Date().getFullYear()} Omkr_Jadhav_007</p>
+        <p className="relative z-10 font-mono text-xs text-sidebar-muted">© {new Date().getFullYear()} Onkar Yadav</p>
       </aside>
       <main className="flex items-center justify-center px-5 py-10 sm:px-10">
         <div className="w-full max-w-sm animate-rise">

@@ -21,7 +21,14 @@ import { EmptyState } from "@/components/vault/EmptyState";
 import { invalidateVault, useVaultActions } from "@/components/vault/VaultActions";
 
 export const Route = createFileRoute("/_authenticated/_app/ai")({
-  head: () => ({ meta: [{ title: "AI Assistant – Omkr_Jadhav_007" }, { name: "description", content: "Smart, opt-in tools for your documents." }] }),
+  head: () => ({ meta: [
+    { title: "AI Assistant – Onkar Yadav" },
+    { name: "description", content: "Smart, opt-in tools for your documents." },
+    { property: "og:title", content: "AI Assistant – Onkar Yadav" },
+    { property: "og:description", content: "Smart, opt-in tools for your documents." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: AiPage,
 });
 

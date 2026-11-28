@@ -15,7 +15,14 @@ export const Route = createFileRoute("/_authenticated/_app/files")({
     type: z.enum(filters).optional(),
     sort: z.enum(sorts).optional(),
   }),
-  head: () => ({ meta: [{ title: "All Files – Omkr_Jadhav_007" }, { name: "description", content: "Browse, search and manage every file in your vault." }] }),
+  head: () => ({ meta: [
+    { title: "All Files – Onkar Yadav" },
+    { name: "description", content: "Browse, search and manage every file in your vault." },
+    { property: "og:title", content: "All Files – Onkar Yadav" },
+    { property: "og:description", content: "Browse, search and manage every file in your vault." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: AllFiles,
 });
 

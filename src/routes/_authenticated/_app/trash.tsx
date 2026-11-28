@@ -14,7 +14,14 @@ import { FileIcon } from "@/components/vault/FileIcon";
 import { ConfirmDialog, invalidateVault } from "@/components/vault/VaultActions";
 
 export const Route = createFileRoute("/_authenticated/_app/trash")({
-  head: () => ({ meta: [{ title: "Trash – Omkr_Jadhav_007" }, { name: "description", content: "Restore or permanently delete files." }] }),
+  head: () => ({ meta: [
+    { title: "Trash – Onkar Yadav" },
+    { name: "description", content: "Restore or permanently delete files." },
+    { property: "og:title", content: "Trash – Onkar Yadav" },
+    { property: "og:description", content: "Restore or permanently delete files." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: TrashPage,
 });
 
